@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timur Sibatov · Stage, Screen and Live Media</title>
+<meta name="description" content="Theatre, film and live-media portfolio of Timur Sibatov: stage roles, on-set work, directing, construction thinking and real-time media for performance.">
+<meta name="theme-color" content="#050708">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050708; --surface:#0E1416; --surface-2:#131B1E;
+  --ink:#EDF3F3; --ink-2:#C9D4D5; --muted:#8A9A9E; --rule:rgba(255,255,255,.08); --rule-2:rgba(255,255,255,.14);
+  --accent:#5FE1EA; --metric:#F2A65E; --todo:#F2A65E;
+  --display:"Archivo","Arial Narrow",Impact,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,40px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+.draftbar{position:sticky;top:0;z-index:5;background:#3a2612;color:#FBD9B4;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center;padding:7px var(--gutter);border-bottom:1px solid #6b4520}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,72px);max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--gutter) 96px}
+nav.toc{position:sticky;top:48px;align-self:start;font-size:14px}
+nav.toc .home{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:22px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;border-left:1px solid var(--rule-2)}
+nav.toc a{display:block;padding:2px 0 2px 14px;color:var(--ink-2);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+main{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;font-stretch:88%;margin:10px 0 18px}
+.lede{font-size:19px;color:var(--ink-2);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px;padding:0;list-style:none}
+.facts li{font-family:var(--mono);font-size:12px;color:var(--ink-2);border:1px solid var(--rule-2);border-radius:999px;padding:4px 12px}
+section{padding-top:52px}
+section+section{border-top:1px solid var(--rule);margin-top:52px}
+.num{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+h2{font-size:clamp(26px,3vw,34px);font-weight:750;font-stretch:92%;margin:6px 0 16px}
+h3{font-size:19px;font-weight:700;margin:30px 0 10px}
+section p,section li{color:var(--ink-2);max-width:68ch}
+section p+p{margin-top:12px}
+ul.list{padding-left:1.2em;margin:10px 0 0;display:grid;gap:8px}
+.table{overflow-x:auto;margin-top:14px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td{color:var(--ink-2)}
+td em{color:var(--ink)}
+.grid{display:grid;gap:14px;margin-top:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}
+figure img,figure video{width:100%;border-radius:10px;border:1px solid var(--rule);background:var(--surface)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.todo{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:3/2;border:1.5px dashed var(--todo);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--todo);background:rgba(242,166,94,.05)}
+.todo.tall{aspect-ratio:3/4}
+.todo-note{font-family:var(--mono);font-size:12px;color:var(--todo);margin-top:10px}
+.callout{background:var(--surface);border:1px solid var(--rule-2);border-radius:12px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.callout p{color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;margin-top:14px;font-size:15px}
+.kv dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0;color:var(--ink-2)}
+.btn{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--ink);border:1px solid var(--rule-2);border-radius:999px;padding:8px 16px;text-decoration:none;margin:18px 10px 0 0}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;padding:0 var(--gutter) 48px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr}
+  nav.toc{position:static}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:6px 14px;border-left:0}
+  nav.toc a{padding:0}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.g2,.g3{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+@media print{
+  :root{--bg:#fff;--surface:#f4f6f6;--surface-2:#eef1f1;--ink:#0b0f10;--ink-2:#26302f;--muted:#5b6669;--rule:#d8dddd;--rule-2:#c3caca;--accent:#0b6f78;color-scheme:light}
+  .draftbar,nav.toc,video{display:none!important}
+  .page{display:block;padding:0}
+  section{break-inside:auto;padding-top:24px}
+  h2,h3{break-after:avoid}
+  figure,tr{break-inside:avoid}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<!-- DRAFT: remove this bar, the .todo placeholders and the noindex meta before publishing. -->
+<div class="draftbar">DRAFT · not published · orange dashed boxes are photos and scans still to add</div>
+
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <a class="home" href="../">← Technical art portfolio</a>
+    <ol>
+      <li><a href="#stage">Stage</a></li>
+      <li><a href="#screen">On set</a></li>
+      <li><a href="#directing">Directing</a></li>
+      <li><a href="#hand">Drawing and drafting</a></li>
+      <li><a href="#construction">Building for uneven ground</a></li>
+      <li><a href="#live-media">Real-time media for performance</a></li>
+      <li><a href="#production">Production practice</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="eyebrow">Portfolio · Theatre, film and live media</p>
+    <h1>Stage, screen and live media</h1>
+    <p class="lede">I trained as an actor before I became a technical artist. This page collects the work that happened in front of an audience or a camera, and the real-time systems I would like to bring back to a stage.</p>
+    <ul class="facts">
+      <li>Actor · stage and screen</li>
+      <li>Writer and director · short film</li>
+      <li>Senior Technical Artist · Wargaming</li>
+      <li>Belgrade, Serbia</li>
+    </ul>
+
+    <!-- 01 STAGE -->
+    <section id="stage">
+      <p class="num">01</p>
+      <h2>Stage</h2>
+      <p>My theatre work began at the Afanasiev Theatre in Russia, where I completed a yearlong acting course and played Boris in <em>The Storm</em> in 2013. I continued with acting and improvisation in Prague. During my exchange year at Worcester State University in Massachusetts I performed under director Adam Zahler and worked on the set build and strike crew.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Year</th><th>Production</th><th>Role / work</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>2017–2018</td><td><em>The Anonymous</em></td><td>Mr. Zyclo (lead)</td><td>Worcester State University, MA, USA · dir. Adam Zahler</td></tr>
+            <tr><td>2017–2018</td><td><em>The Seagull</em>, Anton Chekhov</td><td>Shamrayev; set build and strike crew</td><td>Worcester State University, MA, USA · dir. Adam Zahler</td></tr>
+            <tr><td>2015–2017, 2018–2021</td><td>Acting and improvisation training</td><td>Student and independent productions</td><td>Prague, Czech Republic</td></tr>
+            <tr><td>2013</td><td><em>The Storm</em>, Alexander Ostrovsky</td><td>Boris; yearlong acting course</td><td>Afanasiev Theatre, Russia</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g3">
+        <div class="todo">PHOTO TO ADD<br><em>The Anonymous</em>, Worcester State</div>
+        <div class="todo">PHOTO TO ADD<br><em>The Seagull</em>, Worcester State</div>
+        <div class="todo">PHOTO TO ADD<br>Set build or strike, Worcester State</div>
+      </div>
+      <p class="todo-note">Photographer credit goes under each photo.</p>
+    </section>
+
+    <!-- 02 ON SET -->
+    <section id="screen">
+      <p class="num">02</p>
+      <h2>On set</h2>
+      <p>In Prague I kept working in front of the camera: student and independent films, castings, a role in a Czech feature, a stand-in job on a large international series and commercials. On those sets I watched how big productions coordinate departments, and how much of a performance depends on systems the audience never sees.</p>
+      <div class="table">
+        <table>
+          <thead><tr><th>Year</th><th>Project</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td>2019 (released 2020)</td><td><em>Coming Back</em>, feature, dir. David Tilšer</td><td>Actor</td></tr>
+            <tr><td>2019</td><td><em>The Wheel of Time</em>, series</td><td>Stand-in for Raen</td></tr>
+            <tr><td>—</td><td>Commercials: Heineken, Google Stadia</td><td>Actor / background</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2">
+        <div class="todo">STILL TO ADD<br><em>Coming Back</em> (frame with me, credited)</div>
+        <div class="todo">PHOTO TO ADD<br>On set in Prague, if allowed to share</div>
+      </div>
+    </section>
+
+    <!-- 03 DIRECTING -->
+    <section id="directing">
+      <p class="num">03</p>
+      <h2>Directing</h2>
+
+      <h3>English-language short film · Worcester, 2018</h3>
+      <p>During the exchange year I wrote, directed and shot a short film in English. It is still my only directing work on a live-action set, and the project that showed me I think as a storyteller first.</p>
+      <dl class="kv">
+        <dt>Title</dt><dd><span class="todo-note">TITLE TO ADD</span></dd>
+        <dt>Role</dt><dd>Writer, director, camera</dd>
+        <dt>Watch</dt><dd><span class="todo-note">LINK TO ADD</span></dd>
+      </dl>
+      <div class="grid g2">
+        <div class="todo">ON-SET PHOTO TO ADD<br>Candidate found on Drive (2018), needs confirmation</div>
+        <div class="todo">FRAME TO ADD<br>Still from the film</div>
+      </div>
+
+      <h3><em>The South Is Closer</em> · 2026</h3>
+      <p><strong>Two mercenaries share a fire on the last night of a long war. One of them has been paid to make sure the other does not see morning.</strong></p>
+      <p>A dark fantasy short in English, made with generative video tools and submitted to the Higgsfield Global Film Festival. The whole film sits in one place and one conversation: the tension lives in the gap between what the audience knows and what one of the two men knows.</p>
+      <dl class="kv">
+        <dt>Role</dt><dd>Writer, director</dd>
+        <dt>Format</dt><dd>Short film, 16:9, English dialogue</dd>
+        <dt>Process</dt><dd>Script and shot list, then character casting: six generated candidates, two chosen and refined, then shots and edit</dd>
+        <dt>Watch</dt><dd><span class="todo-note">LINK TO ADD</span></dd>
+      </dl>
+      <div class="grid g2">
+        <figure><img src="img/south-hald.jpg" alt="Generated portrait of Hald, a weathered mercenary in his forties" loading="lazy" width="1400" height="781"><figcaption>Hald. Generated character reference, picked from three candidates.</figcaption></figure>
+        <figure><img src="img/south-merik.jpg" alt="Generated portrait of Merik, a younger mercenary in a worn leather doublet" loading="lazy" width="1400" height="781"><figcaption>Merik. Generated character reference, picked from three candidates and revised.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 04 HAND -->
+    <section id="hand">
+      <p class="num">04</p>
+      <h2>Drawing and drafting</h2>
+      <p>Hand sketches, storyboards and drafting studies, scanned from paper.</p>
+      <div class="grid g3">
+        <div class="todo tall">SCAN TO ADD<br>Hand storyboard page</div>
+        <div class="todo tall">SCAN TO ADD<br>Hand storyboard page</div>
+        <div class="todo tall">SCAN TO ADD<br>Figure or object sketch</div>
+        <div class="todo tall">SCAN TO ADD<br>Figure or object sketch</div>
+        <div class="todo tall">SCAN TO ADD<br>Measured drawing (plan or elevation)</div>
+        <div class="todo tall">SCAN TO ADD<br>Measured drawing (section or detail)</div>
+      </div>
+    </section>
+
+    <!-- 05 CONSTRUCTION -->
+    <section id="construction">
+      <p class="num">05</p>
+      <h2>Building for uneven ground</h2>
+      <p>My Trestle Bridge tool in Maya places each support leg against the terrain independently and generates bracing and fasteners with the frame. It has a counterpart in scenic construction: fitting a platform to an uneven floor. When a leg cannot find the ground, the tool reports the spot instead of hiding the gap, so the layout gets fixed rather than the geometry.</p>
+      <div class="grid g2">
+        <figure><img src="../assets/img/bridge-feet.jpg" alt="Bridge support legs meeting uneven terrain" loading="lazy"><figcaption>Every leg is placed on the ground by a raycast against the terrain.</figcaption></figure>
+        <figure><img src="../assets/img/bridge-joints.jpg" alt="Close-up of bridge bracing, bevels and hardware" loading="lazy"><figcaption>Bracing, bevels and hardware are generated with the frame.</figcaption></figure>
+      </div>
+      <h3>Form studies</h3>
+      <p>Before tools I modelled and sculpted characters and props. Digital sculpts, not hand work, but the same study of anatomy, weight and silhouette.</p>
+      <div class="grid g2">
+        <figure><img src="https://cdna.artstation.com/p/assets/images/images/036/999/548/medium/timmy-sib-composemin2.jpg?1619191822" alt="Minotaur, digital sculpt" loading="lazy" referrerpolicy="no-referrer"><figcaption>Minotaur · digital sculpt · 2021</figcaption></figure>
+        <figure><img src="https://cdna.artstation.com/p/assets/images/images/032/569/520/medium/timmy-sib-finalnofloor.jpg?1606832890" alt="Nordic barbarian, digital sculpt" loading="lazy" referrerpolicy="no-referrer"><figcaption>Nordic barbarian · digital sculpt · 2020</figcaption></figure>
+      </div>
+      <a class="btn" href="../#bridge">Trestle Bridge case study →</a>
+      <a class="btn" href="https://www.artstation.com/timmysib" target="_blank" rel="noopener">ArtStation ↗</a>
+    </section>
+
+    <!-- 06 LIVE MEDIA -->
+    <section id="live-media">
+      <p class="num">06</p>
+      <h2>Real-time media for performance</h2>
+      <p>I have not yet put real-time media on a stage. These are the systems I would start from: each changes a whole environment live, on one camera, without cuts, and each was measured against a frame budget, which a show running every night also has.</p>
+      <h3>Weather Dynamics · Unreal Engine 5</h3>
+      <p>Four seasons on one camera, switched live in the level. Sun, fog, clouds, exposure, wetness, snow and foliage all change inside the scene. Rain, snow and leaves build up on real geometry. Any season costs at most 0.8 ms of GPU time over the clear scene at 1080p.</p>
+      <figure style="margin-top:16px">
+        <video src="../assets/video/wx-seasons.mp4" poster="../assets/img/wx-seasons-poster.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>One take, 12 seconds: the weather changes inside the scene, no crossfades.</figcaption>
+      </figure>
+      <div class="callout">
+        <p><strong>On a stage:</strong> a projected environment that a stage manager can move from clear to storm on a cue, while the actors keep playing in front of it. The open questions are the ones I want to learn: projection surfaces, cueing and show control, and how far the image should follow the performer.</p>
+      </div>
+      <a class="btn" href="../#weather">Weather Dynamics case study →</a>
+      <a class="btn" href="../#water">Water Dynamics case study →</a>
+    </section>
+
+    <!-- 07 PRODUCTION -->
+    <section id="production">
+      <p class="num">07</p>
+      <h2>Production practice</h2>
+      <p>At Wargaming I designed and documented the character pipeline for <em>World of Tanks: HEAT</em>. All 15 character assets in the game went through it, and I onboarded and trained the character art and animation leads to run it. I learned to explain a pipeline so that people from different disciplines could use it without waiting for me. That is the habit I want to bring into a production team.</p>
+      <ul class="list">
+        <li>Senior Technical Artist, Wargaming, Belgrade, since January 2023.</li>
+        <li>Technical Designer, Forward Development, Novosibirsk: Unreal Engine simulators.</li>
+      </ul>
+      <a class="btn" href="../#pipeline">Character pipeline case study →</a>
+    </section>
+
+    <section id="contact">
+      <p class="num">08</p>
+      <h2>Contact</h2>
+      <p><a href="https://www.linkedin.com/in/timmysib/">LinkedIn</a> · <a href="https://www.artstation.com/timmysib">ArtStation</a> · <a href="../">Technical art portfolio</a></p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Timur Sibatov · Belgrade · Generated character references in <em>The South Is Closer</em> were made with image-generation tools under my direction.
+</footer>
+</body>
+</html>
