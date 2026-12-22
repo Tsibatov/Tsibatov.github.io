@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liquid Props · Documentation</title>
-<meta name="description" content="Documentation and support for Liquid Props, a real-time liquid plugin for flasks, bottles and jars in Unreal Engine 5.8.">
+<meta name="description" content="Documentation and support for Liquid Props 2.0, a plugin that pours, mixes and sloshes liquid in bottles, glasses, flasks and your own meshes in Unreal Engine 5.8.">
 <meta name="theme-color" content="#050708">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,14 +76,14 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
       <li><a href="#overview">Overview</a></li>
       <li><a href="#install">Install</a></li>
       <li><a href="#tour">Five-minute tour</a></li>
+      <li><a href="#own-prop">Your own mesh</a></li>
+      <li><a href="#pouring">Pouring and mixing</a></li>
+      <li><a href="#gameplay">Gameplay in Blueprint</a></li>
       <li><a href="#presets">Presets</a></li>
-      <li><a href="#own-prop">Your own prop</a></li>
-      <li><a href="#gameplay">Gameplay recipes</a></li>
-      <li><a href="#api">Blueprint API</a></li>
-      <li><a href="#parameters">Parameters</a></li>
+      <li><a href="#parameters">Settings</a></li>
       <li><a href="#rendering">Rendering notes</a></li>
       <li><a href="#performance">Performance</a></li>
-      <li><a href="#limitations">Limitations</a></li>
+      <li><a href="#limitations">Limits</a></li>
       <li><a href="#changelog">Changelog</a></li>
       <li><a href="#support">Support</a></li>
     </ol>
@@ -91,24 +91,24 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
   <main>
     <p class="eyebrow">Unreal Engine 5.8 plugin · Documentation</p>
     <h1>Liquid Props</h1>
-    <p class="lede">Liquid inside flasks, bottles and jars. The liquid keeps its volume when the container moves or tilts, sloshes and settles, builds foam that collapses over time, releases bubble chains, wets the wall and is seen through physically based glass. C++ source is included.</p>
-    <ul class="facts"><li>UE 5.8 · Win64</li><li>C++ source</li><li>6 presets</li><li>7 container shapes</li><li>3 example maps</li></ul>
+    <p class="lede">Liquid in bottles, glasses, flasks and your own meshes. It sloshes, foams, pours over the rim, fills other containers by volume and mixes with what is already there. C++ source included, everything usable from Blueprint.</p>
+    <ul class="facts"><li>Version 2.0</li><li>UE 5.8 · Win64</li><li>C++ source</li><li>12 liquids</li><li>Your own meshes</li><li>Multiplayer</li></ul>
     <figure>
-      <img src="../assets/img/liquid-presets-v11.jpg" alt="Four containers on a backlit studio counter: sparkling water, a violet berry elixir in a small round flask, a glowing green potion and a foaming turquoise potion in a wide jar" width="1080" height="607">
-      <figcaption>The six presets in the plugin's L_PresetGallery example map, rendered with Movie Render Queue.</figcaption>
+      <img src="../assets/img/liquid-props-v20.jpg" alt="A glowing green potion is poured from a round flask into a jar of clear water, with a violet elixir, a green slime and an orange liquid behind it" width="1280" height="720">
+      <figcaption>Pouring between two containers, rendered in Unreal Engine 5.8 with the plugin.</figcaption>
     </figure>
 
     <section id="overview">
       <h2>Overview</h2>
-      <p>Liquid Props is a runtime actor, <code>ALiquidPropActor</code>, that builds the container, the liquid volume, the glass, the foam head and the bubbles procedurally. Presets are Blueprints at real-world size, so you can drop them into a level and play.</p>
+      <p>Liquid Props fills containers with liquid that has an amount in millilitres and a composition. Tilt a bottle and the liquid leaves over the rim, falls as a stream and is added to whatever container it lands in. Miss, and it leaves a puddle.</p>
       <h3>Where it fits</h3>
       <ul class="list">
-        <li><strong>Props the player picks up</strong>: first-person, immersive-sim and horror games. A carried flask sloshes, settles when put down and keeps its volume when tilted.</li>
-        <li><strong>Potions as gameplay</strong>: bind the fill to a health or mana value, call <code>ChangeAmount</code> when the player uses a potion, react to <code>OnEmptied</code>.</li>
-        <li><strong>Crafting, cooking and lab sims</strong>: refill with <code>ChangeAmount</code>; a foaming potion keeps its froth, cola foams up when shaken and the foam collapses on its own.</li>
-        <li><strong>Alchemy and sci-fi</strong>: change <code>LiquidColor</code> and <code>InnerGlow</code> as ingredients are mixed; coolant tanks whose level is the gauge.</li>
-        <li><strong>Set dressing</strong>: shelves of flasks and jars at real scale. A settled container sleeps and costs nothing per frame.</li>
-        <li><strong>Cinematics</strong>: Movie Render Queue close-ups with refraction, absorption, foam and bubbles.</li>
+        <li><strong>Potions</strong>: bind the fill to health or mana, or take a dose with <code>Change Amount</code>.</li>
+        <li><strong>Cooking and crafting</strong>: check how much is in the pot and what it is made of.</li>
+        <li><strong>Alchemy and puzzles</strong>: two ingredients react and become a third liquid.</li>
+        <li><strong>Immersive props</strong>: carried bottles slosh, knocked over ones run out.</li>
+        <li><strong>Training and simulation</strong>: real millilitres, centimetres and grams.</li>
+        <li><strong>Cinematics</strong>: glass and liquid that hold up in a Movie Render Queue close-up.</li>
       </ul>
     </section>
 
@@ -116,137 +116,148 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
       <h2>Install</h2>
       <ol class="list">
         <li>Install the plugin from Fab into the engine, or copy the <code>LiquidProps</code> folder to <code>YourProject/Plugins/LiquidProps</code>.</li>
-        <li>Enable <strong>Liquid Props</strong> in Edit → Plugins and restart the editor. Procedural Mesh Component is enabled automatically.</li>
+        <li>Enable <strong>Liquid Props</strong> in Edit → Plugins and restart the editor.</li>
         <li>In the Content Browser, turn on <strong>Settings → Show Plugin Content</strong>.</li>
       </ol>
-      <p class="note">The plugin does not change your project's game mode or rendering settings, and writes no files.</p>
+      <p class="note">The plugin does not change your project settings and writes no files.</p>
     </section>
 
     <section id="tour">
       <h2>Five-minute tour</h2>
       <ol class="list">
-        <li>Open <code>/LiquidProps/Maps/L_PresetGallery</code> and press Play. Six presets stand on a lit counter.</li>
-        <li>Controls in the example maps: <kbd>1</kbd>–<kbd>9</kbd> / <kbd>Tab</kbd> select, <kbd>Space</kbd> preview motion, <kbd>K</kbd> slosh, <kbd>F</kbd> shake (foam), <kbd>E</kbd> / <kbd>Q</kbd> use / refill, <kbd>H</kbd> knock, <kbd>↑</kbd> <kbd>↓</kbd> fill, <kbd>←</kbd> <kbd>→</kbd> tilt, <kbd>R</kbd> reset, <kbd>A</kbd> <kbd>D</kbd> orbit, <kbd>W</kbd> <kbd>S</kbd> zoom.</li>
-        <li><code>/LiquidProps/Maps/L_ContainerGallery</code> shows the container shapes; <code>/LiquidProps/Maps/L_LiquidLab</code> shows three fill levels and the preview motion loop.</li>
-        <li>Drag <code>Blueprints/Presets/BP_Potion</code> into your level. Change <strong>Fill Amount</strong> and <strong>Liquid Recipe</strong> in Details; the recipe applies immediately and keeps your fill level and container size.</li>
+        <li>Open <code>/LiquidProps/Maps/L_LiquidLab</code> and press Play. Drag a bottle with the left mouse button and hold the right button: it pours into the container next to it.</li>
+        <li>Pour the violet elixir into the green potion: they react and foam up.</li>
+        <li>Drag <code>Blueprints/Presets/BP_OrangeJuice</code> into your own level. Change <strong>Fill Amount</strong> and <strong>Liquid Recipe</strong> in Details.</li>
       </ol>
-      <p class="note">The example maps use their own game mode through World Settings → GameMode Override.</p>
+      <div class="table"><table>
+        <thead><tr><th>Map</th><th>What it shows</th></tr></thead>
+        <tbody>
+          <tr><td>L_LiquidLab</td><td>Pick up, pour, mix, react</td></tr>
+          <tr><td>L_PresetGallery</td><td>The twelve liquids</td></tr>
+          <tr><td>L_ContainerGallery</td><td>Five built-in shapes and two models the liquid was fitted to</td></tr>
+          <tr><td>L_ManyContainers</td><td>200 containers on a motion loop, with the cost on screen</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Controls: drag picks up, right button pours, <kbd>1</kbd>–<kbd>9</kbd> / <kbd>Tab</kbd> select, <kbd>Space</kbd> motion, <kbd>K</kbd> slosh, <kbd>F</kbd> shake, <kbd>E</kbd> / <kbd>Q</kbd> use / refill, <kbd>↑</kbd> <kbd>↓</kbd> fill, <kbd>C</kbd> cork, <kbd>R</kbd> reset all, <kbd>A</kbd> <kbd>D</kbd> orbit, <kbd>W</kbd> <kbd>S</kbd> zoom. The maps use their own game mode.</p>
+    </section>
+
+    <section id="own-prop">
+      <h2>Your own mesh</h2>
+      <ol class="list">
+        <li>Place <code>Blueprints/BP_LiquidBottle</code> and set <strong>Container Mesh</strong> (03 Container → Your Mesh) to your static mesh, +Z up.</li>
+        <li>Press <strong>Fit To Container Mesh</strong>. The inner wall is measured level by level in 64 directions, so oval, square and faceted models work as well as round ones. The volume in millilitres appears under Diagnostics.</li>
+        <li>If the model has no inner surface, set <strong>Fit Wall Thickness</strong> to the thickness of its wall and press the button again.</li>
+      </ol>
+      <p>The result is saved with the actor; nothing is traced at run time. There is one liquid level per container, so handles, straws and side arms are not filled. Give the model a translucent or cut-out material, otherwise the liquid cannot be seen through it.</p>
+      <p>To use the liquid inside an existing Actor Blueprint, add the <strong>Liquid Container</strong> component, choose a preset as its Child Actor Class and call <code>Get Liquid Container</code>.</p>
+    </section>
+
+    <section id="pouring">
+      <h2>Pouring and mixing</h2>
+      <ul class="list">
+        <li>Liquid leaves over the lowest point of the rim. The flow depends on the size of the mouth, how much of it is covered and the viscosity; a narrow neck gulps.</li>
+        <li>The stream falls on a ballistic path. Whatever goes through the mouth of another container is added there, by volume. Whatever misses it leaves a puddle.</li>
+        <li>Colours mix like dyes: blue and yellow give green. The mixture takes over foam, bubbles, cloudiness and viscosity in proportion.</li>
+        <li><strong>Composition</strong> lists the ingredients in millilitres, <code>Get Share Of</code> returns the share of one. Ingredients are told apart by <strong>Liquid Name</strong>, so give your own liquids their own names.</li>
+        <li><strong>Reactions</strong>: assign a <code>LiquidReactionTable</code> data asset. When both ingredients reach their share, the mixture turns into the result with a burst of foam. <code>Blueprints/DA_ExampleReactions</code> is an example.</li>
+        <li><strong>Corked</strong> closes a container. <strong>Can Pour</strong> turns pouring off.</li>
+      </ul>
+    </section>
+
+    <section id="gameplay">
+      <h2>Gameplay in Blueprint</h2>
+      <div class="table"><table>
+        <thead><tr><th>Goal</th><th>Node</th></tr></thead>
+        <tbody>
+          <tr><td>Use a dose or refill</td><td><code>Change Amount (-50, 0.6)</code>, millilitres and seconds</td></tr>
+          <tr><td>Health potion</td><td><code>Set Fill Amount</code> from the health ratio</td></tr>
+          <tr><td>Is the order right?</td><td><code>Get Amount Milliliters</code>, <code>Get Share Of</code></td></tr>
+          <tr><td>Add an ingredient without pouring</td><td><code>Add Liquid (Get Recipe Contents (Coffee), 60)</code></td></tr>
+          <tr><td>Replace the liquid</td><td><code>Set Contents</code></td></tr>
+          <tr><td>Shake, knock</td><td><code>Agitate (1)</code>, <code>Impact (Direction, Strength)</code></td></tr>
+          <tr><td>Start a pouring sound</td><td><code>On Pour Started</code>, <code>On Pour Stopped</code>, <code>Pour Rate</code></td></tr>
+          <tr><td>Stain a floor, wet an NPC</td><td><code>On Spilled</code>: location, normal, millilitres</td></tr>
+          <tr><td>Next quest step</td><td><code>On Received</code>, <code>On Reaction</code>, <code>On Emptied</code>, <code>On Filled</code></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Sounds are not included; the events carry what a sound needs.</p>
+      <h3>Physics</h3>
+      <p>Set <strong>Collision</strong> (03 Container → Physics) to <strong>Physics prop</strong> and the container simulates from the start of play. Its mass follows the amount of liquid (<strong>Container Mass</strong>, <strong>Liquid Density</strong>). <strong>Blocking</strong> is for containers that your own code or a parent moves.</p>
+      <h3>Multiplayer</h3>
+      <p>Turn on <strong>Replicates</strong>, and <strong>Replicate Movement</strong> if the container moves. The server owns amount, contents, cork and reactions; clients simulate the surface, foam and stream locally from it. Call functions that change the liquid on the server. Checked with a listen server and one client in separate processes.</p>
     </section>
 
     <section id="presets">
       <h2>Presets</h2>
-      <p>All Blueprints are real-world size. Dimensions are the inner radius and height in centimetres.</p>
+      <p>Real-world sizes, inner dimensions.</p>
       <div class="table"><table>
-        <thead><tr><th>Blueprint</th><th>Shape</th><th>Radius × height</th><th>Volume</th></tr></thead>
+        <thead><tr><th>Blueprint</th><th>Volume</th><th>Blueprint</th><th>Volume</th></tr></thead>
         <tbody>
-          <tr><td>BP_Potion</td><td>Round flask</td><td>4.5 × 15.3</td><td>~410 ml</td></tr>
-          <tr><td>BP_BerryElixir</td><td>Round flask</td><td>3.8 × 12.9</td><td>~250 ml</td></tr>
-          <tr><td>BP_FoamingPotion</td><td>Wide jar</td><td>4.4 × 10</td><td>~600 ml</td></tr>
-          <tr><td>BP_Cola</td><td>Shoulder bottle</td><td>3.3 × 20</td><td>~490 ml</td></tr>
-          <tr><td>BP_SparklingWater</td><td>Cylinder</td><td>3.1 × 13</td><td>~390 ml</td></tr>
-          <tr><td>BP_StillWater</td><td>Tapered glass</td><td>4.0 × 9</td><td>~305 ml</td></tr>
+          <tr><td>BP_StillWater</td><td>305 ml</td><td>BP_Potion</td><td>408 ml</td></tr>
+          <tr><td>BP_SparklingWater</td><td>392 ml</td><td>BP_BerryElixir</td><td>245 ml</td></tr>
+          <tr><td>BP_Cola</td><td>484 ml</td><td>BP_FoamingPotion</td><td>594 ml</td></tr>
+          <tr><td>BP_OrangeJuice</td><td>367 ml</td><td>BP_ToxicSlime</td><td>425 ml</td></tr>
+          <tr><td>BP_Milk</td><td>381 ml</td><td>BP_Lava</td><td>325 ml</td></tr>
+          <tr><td>BP_Coffee</td><td>258 ml</td><td>BP_Honey</td><td>442 ml</td></tr>
         </tbody>
       </table></div>
-      <p class="note"><code>Blueprints/Shapes</code> contains the container shapes with neutral liquids. The <strong>Inner Volume Milliliters</strong> diagnostic shows the volume of any container. Recipes: Potion, Berry Elixir, Foaming Potion, Cola, Sparkling Water, Still Water, Custom. A recipe changes only the liquid: colour, absorption, foam, bubbles and motion character.</p>
-    </section>
-
-    <section id="own-prop">
-      <h2>Add liquid to your own prop</h2>
-      <h3>Option A: use the built-in glass</h3>
-      <p>Add a <code>LiquidPropActor</code> Blueprint or a preset as a child of your prop, or add the <strong>Liquid Container</strong> component to your Actor Blueprint and choose a preset as its Child Actor Class. Use <code>Get Liquid Container</code> to reach the liquid from Blueprint.</p>
-      <h3>Option B: your own container mesh</h3>
-      <ol class="list">
-        <li>Turn off <strong>Show Glass</strong> on the liquid.</li>
-        <li>Set <strong>Container Shape</strong> to the closest built-in shape, or to <strong>Custom</strong> and enter <strong>Custom Profile</strong> points: X is height 0..1 from the bottom, Y is radius 0..1 of Radius; at least two points with increasing X.</li>
-        <li>Set <strong>Radius</strong> (widest inner radius) and <strong>Height</strong> (inner height) in centimetres. The actor origin is the centre of the inner volume, +Z up.</li>
-        <li>Attach the liquid to your mesh so the profile sits inside the glass.</li>
-      </ol>
-    </section>
-
-    <section id="gameplay">
-      <h2>Gameplay recipes</h2>
-      <div class="table"><table>
-        <thead><tr><th>Goal</th><th>Blueprint</th></tr></thead>
-        <tbody>
-          <tr><td>Use a dose</td><td><code>ChangeAmount(-50, 0.6)</code> (millilitres, seconds)</td></tr>
-          <tr><td>Refill</td><td><code>ChangeAmount(+200, 1.5)</code>; foaming liquids froth up while refilling</td></tr>
-          <tr><td>Health potion</td><td>Set Fill from the health ratio, or <code>SetAmountMilliliters</code></td></tr>
-          <tr><td>Shake the flask</td><td><code>Agitate(1)</code> on your shake input</td></tr>
-          <tr><td>Flask hits the table</td><td><code>Impact(HitNormal, Strength)</code> from the prop's OnHit</td></tr>
-          <tr><td>Flask is empty</td><td>Bind to <code>OnEmptied</code></td></tr>
-        </tbody>
-      </table></div>
-    </section>
-
-    <section id="api">
-      <h2>Blueprint API</h2>
-      <div class="table"><table>
-        <thead><tr><th>Function</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>Rebuild</td><td>Rebuilds geometry after changing size, shape or segments at runtime</td></tr>
-          <tr><td>Kick (Impulse)</td><td>Adds a slosh impulse</td></tr>
-          <tr><td>Agitate (Strength)</td><td>Adds foam as if the liquid was shaken or poured</td></tr>
-          <tr><td>Change Amount (Milliliters, Seconds)</td><td>Uses up or refills over time; fires On Emptied / On Filled</td></tr>
-          <tr><td>Set / Get Amount Milliliters</td><td>Reads or sets the amount in millilitres</td></tr>
-          <tr><td>Impact (Direction, Strength)</td><td>Slosh and foam from a hit</td></tr>
-          <tr><td>Reset Simulation</td><td>Stops all motion and clears foam and bubbles</td></tr>
-          <tr><td>Apply Liquid Recipe</td><td>Applies the selected recipe</td></tr>
-          <tr><td>Get Liquid Container</td><td>(Liquid Container component) returns the liquid actor</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">Fill Amount can be changed at any time; the liquid wakes up and re-solves its surface.</p>
+      <p class="note"><code>Blueprints/Shapes</code> has five shapes with a neutral liquid. The shape <strong>Custom</strong> takes your own profile: X is height 0..1, Y is radius 0..1 of Radius.</p>
     </section>
 
     <section id="parameters">
-      <h2>Key parameters</h2>
+      <h2>Settings</h2>
       <ul class="list">
-        <li><strong>01 Liquid</strong>: Fill Amount, Liquid Color (colour after one radius of depth), Absorption, Turbidity, Roughness, Inner Glow, Meniscus Rise.</li>
-        <li><strong>02 Motion</strong>: Acceleration and Rotation Response, Physical Frequency (on by default: the first sloshing mode of the real container) with Frequency Multiplier, Damping, Viscosity, Max Slope.</li>
-        <li><strong>03 Container</strong>: Container Shape, Radius, Height, Custom Profile, Segments.</li>
-        <li><strong>04 Glass</strong>: Show Glass, Glass Thickness, Glass Base Thickness, Glass Tint, Glass Roughness, Glass Refraction, Contact Shadow Strength.</li>
-        <li><strong>05 Foam</strong>: Foam Amount, Start Foam (foam when play starts), Foam Thickness, Foam Generation, Carbonation Foam Rate (continuous froth, as in the Foaming Potion), Foam Half Life, Foam Bubble Scale, Foam Color.</li>
-        <li><strong>06 Bubbles</strong>: Bubble Amount, Bubble Rise Speed, Bubble Radius (at birth; bubbles grow while rising), Nucleation Sites.</li>
-        <li><strong>08 Preview</strong> (advanced): Animate (preview motion loop in Play), Pause When Offscreen.</li>
+        <li><strong>01 Liquid</strong>: name for gameplay, fill, colour after one radius of depth, absorption, turbidity, glow, meniscus.</li>
+        <li><strong>02 Motion</strong>: response, physical frequency of the container, damping, viscosity, maximum slope.</li>
+        <li><strong>03 Container</strong>: shape, inner radius and height in cm, segments, your mesh, physics.</li>
+        <li><strong>04 Glass</strong>: built-in glass on or off, thickness, tint, refraction, contact shadow.</li>
+        <li><strong>05 Foam</strong> and <strong>06 Bubbles</strong>: amount, thickness, half-life, bubble size and speed.</li>
+        <li><strong>07 Pouring</strong>: can pour, corked, speed, puddles and their lifetime, reactions.</li>
+        <li><strong>Wall film and drops</strong>: place a <code>LiquidWallWetness</code> actor and set <strong>Container</strong>.</li>
       </ul>
-      <h3>Wall film and drops</h3>
-      <p>Place a <code>LiquidWallWetness</code> actor and set <strong>Container</strong>, or call <strong>Initialize</strong> with your liquid in BeginPlay. Film Amount controls the wetted film, Condensation Amount the drops, Film Retention the film that clings after the liquid recedes (syrups, oils).</p>
     </section>
 
     <section id="rendering">
       <h2>Rendering notes</h2>
       <ul class="list">
-        <li>Glass and liquids use the Thin Translucent shading model with refraction; the liquid's colour comes from light absorbed along the path through it.</li>
-        <li>The foam head uses the Subsurface shading model, so a head lit from behind or above stays light on the side facing the camera.</li>
-        <li>Reflections come from your scene (Lumen, reflection captures, sky light). For the best glass, enable <strong>High Quality Translucency Reflections</strong> in your project. The plugin recommends it but does not change project settings.</li>
-        <li>A liquid behind another translucent object follows normal translucency sorting. Each container orders its own glass and liquid internally.</li>
-        <li>The contact shadow needs a surface that blocks the Visibility trace channel.</li>
+        <li>Glass and liquid use the Thin Translucent shading model with refraction.</li>
+        <li>Unreal does not light translucent surfaces with <strong>Rect Lights</strong> by default: milk and juice look dark under them. Use spot, point or directional lights, or enable <strong>Support Rect Light On Translucent Materials</strong> in the project settings.</li>
+        <li>For the best reflections in glass turn on <strong>High Quality Translucency Reflections</strong> in a Lumen project.</li>
+        <li>Two containers behind each other follow normal translucency sorting.</li>
+        <li>Turn <strong>Pause When Offscreen</strong> off for Movie Render Queue.</li>
       </ul>
     </section>
 
     <section id="performance">
       <h2>Performance</h2>
       <ul class="list">
-        <li>A settled container sleeps: no mesh rebuilds and no material updates. Motion, Fill changes, Kick or Agitate wake it.</li>
-        <li>Bubbling liquids keep updating bubbles while on screen. With <strong>Pause When Offscreen</strong> (on by default) they stop when not rendered. Turn it off for Movie Render Queue renders.</li>
-        <li>Geometry is rebuilt on the CPU while a container moves; plan for a handful of moving containers at a time and many resting ones.</li>
+        <li>Geometry is built on worker threads, all containers in one pass, and updated in place.</li>
+        <li>A moving container costs 0.03 to 0.12 ms of CPU time depending on shape, foam and bubbles. Version 1.1 needed 0.6 to 4.9 ms for the same containers and motion.</li>
+        <li><code>L_ManyContainers</code> keeps 200 containers moving at once in about 4.3 ms on the game thread.</li>
+        <li>A settled container does not tick. Moving, filling or shaking wakes it.</li>
+        <li>Off-screen containers keep only their motion; distant ones use less detail and fewer updates.</li>
+        <li><code>Liquid World Subsystem → Get Update Milliseconds</code> and <code>Get Awake Count</code> show the cost in your own level.</li>
       </ul>
+      <p class="note">Measured in a UE 5.8 development build on a Core Ultra 9 275HX.</p>
     </section>
 
     <section id="limitations">
-      <h2>Limitations</h2>
+      <h2>Limits</h2>
       <ul class="list">
-        <li>Containers are surfaces of revolution (built-in shapes or a custom profile). Arbitrary meshes are not analysed.</li>
-        <li>Closed volume: no pouring out, spills, splashes or fluid simulation. The liquid state is not replicated over the network.</li>
-        <li>Tested on Unreal Engine 5.8.2, Windows (Win64), DX12 SM6.</li>
+        <li>It is a fast approximation, not a particle fluid solver: one liquid level per container, no breaking waves, no splashes inside, no layers of different liquids.</li>
+        <li>A stream reaches one container at a time and does not run along outer walls.</li>
+        <li>Tested on Unreal Engine 5.8.4, Windows (Win64), DX12 / SM6. Mobile and VR are not tested.</li>
       </ul>
     </section>
 
     <section id="changelog">
       <h2>Changelog</h2>
-      <h3>1.1.0</h3>
-      <p>Presets for potions and lab glass: new Berry Elixir and Foaming Potion presets and recipes; presets moved to <code>Blueprints/Presets</code>; the preset example map is now <code>L_PresetGallery</code>; the wall-film setting is now Film Retention; new plugin icon. The renamed presets, recipes and setting have no redirects: if a level saved with 1.0.0 uses one of the renamed presets, place it again from <code>Blueprints/Presets</code>.</p>
+      <h3>2.0.0</h3>
+      <p>Pouring between containers by volume, spills and puddles. Mixing, composition and reactions. Fit To Container Mesh for your own models. Replication. Physics props whose mass follows the liquid. Six new liquids: orange juice, milk, coffee, honey, lava, toxic slime. Multithreaded geometry with 18 to 90 times less CPU time per moving container than 1.1; Procedural Mesh Component is no longer needed. New glass, foam and bubble materials, new example maps. Coming from 1.1: place the preset actors again, their components have changed.</p>
+      <h3>1.1</h3>
+      <p>Potions and lab glass, new preset paths, bubble material marked for instanced meshes.</p>
       <h3>1.0.0</h3>
-      <p>Real-world-scale presets; round flask and custom profiles; physically based glass with refraction and a thick base; liquid absorption along the light path; meniscus; foam head with a side band against the glass, wall ring and lace break-up; bubble chains from nucleation sites; contact shadow; sleep at rest; example maps; recipes apply in the editor on change.</p>
+      <p>First release.</p>
     </section>
 
     <section id="support">
