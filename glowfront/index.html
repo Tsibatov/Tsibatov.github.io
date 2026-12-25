@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glowfront · Documentation and support</title><meta name="description" content="Set up dissolve materials, shield hits and scan events in Unreal Engine 5.8 with Glowfront."><style>
+:root{
+  --bg:#050708; --surface:#0E1416; --surface-2:#131B1E;
+  --ink:#EDF3F3; --ink-2:#C9D4D5; --muted:#8A9A9E; --rule:rgba(255,255,255,.08); --rule-2:rgba(255,255,255,.14);
+  --accent:#5FE1EA; --metric:#F2A65E;
+  --display:"Bahnschrift","Segoe UI",sans-serif;
+  --body:"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,40px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+code,kbd{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:.08em .38em}
+.page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,72px);max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--gutter) 96px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+nav.toc .home{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:22px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;border-left:1px solid var(--rule-2)}
+nav.toc a{display:block;padding:2px 0 2px 14px;color:var(--ink-2);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+main{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;font-stretch:88%;margin:10px 0 18px}
+.lede{font-size:19px;color:var(--ink-2);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px;padding:0;list-style:none}
+.facts li{font-family:var(--mono);font-size:12px;color:var(--ink-2);border:1px solid var(--rule-2);border-radius:999px;padding:4px 12px}
+figure{margin:0 0 8px}
+figure img{border-radius:10px;border:1px solid var(--rule)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+section{padding-top:52px}
+section+section{border-top:1px solid var(--rule);margin-top:52px}
+h2{font-size:clamp(26px,3vw,34px);font-weight:750;font-stretch:92%;margin-bottom:16px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px}
+section p,section li{color:var(--ink-2);max-width:68ch}
+section p+p{margin-top:12px}
+ul.list,ol.list{padding-left:1.2em;margin:10px 0 0;display:grid;gap:8px}
+.table{overflow-x:auto;margin-top:14px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.support{background:var(--surface);border:1px solid var(--rule-2);border-radius:12px;padding:clamp(20px,3vw,32px);margin-top:8px}
+.support ul{margin-top:12px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+@media (max-width:820px){
+  .page{grid-template-columns:minmax(0,1fr)}
+  nav.toc{position:static}
+  nav.toc ol{grid-template-columns:repeat(2,minmax(0,1fr));border-left:0}
+  nav.toc a{padding-left:0}
+}
+
+body{overflow-wrap:anywhere}
+strong{color:var(--ink)}
+h1{letter-spacing:-.04em}
+nav.toc a:hover,nav.toc a:focus{color:var(--accent)}
+nav.toc{max-height:calc(100vh - 40px);overflow:auto}
+td:first-child{color:var(--ink);font-weight:600;width:30%}
+.table{overflow-wrap:normal;margin-bottom:18px}
+section figure{margin-top:24px}
+figure img{width:100%}
+.note strong{color:var(--metric)}
+@media(max-width:820px){nav.toc{max-height:none}.table table{min-width:0}td,th{padding:9px;overflow-wrap:anywhere}nav.toc a{padding-block:5px}.table.wide table{min-width:480px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><div class="page"><nav class="toc" aria-label="Contents"><a class="home" href="https://tsibatov.github.io/">← Timur Sibatov</a><ol><li><a href="#overview">Overview</a></li><li><a href="#install">Install</a></li><li><a href="#start">Quick start</a></li><li><a href="#vault">Vault Breach</a></li><li><a href="#materials">Your materials</a></li><li><a href="#nodes">Blueprint nodes</a></li><li><a href="#settings">Settings</a></li><li><a href="#rendering">Rendering and limits</a></li><li><a href="#performance">Performance</a></li><li><a href="#editor">Editor helpers</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#changes">Changelog</a></li><li><a href="#support">Support</a></li></ol></nav>
+<main><header id="overview"><div class="eyebrow">Plugin documentation · 1.0.0</div><h1>Glowfront</h1><p class="lede">Send a glowing cut through a character and its gear, show shield impacts where shots land, and trigger Blueprint events as a scan crosses the room.</p>
+<ul class="facts"><li>Unreal Engine 5.8</li><li>Win64</li><li>Blueprint + C++</li><li>DirectX 12</li></ul>
+<figure><img width="1440" height="810" src="media/shield.jpg" alt="Drone behind a blue shield lit by several impacts"><figcaption>Vault Breach · Eight impacts spreading across a dedicated shield mesh.</figcaption></figure></header>
+<section id="install"><h2>Install</h2>
+<ol class="list"><li>For a source install, close Unreal Editor. Extract <code>Glowfront</code> into your UE 5.8 C++ project. Check for <code>Plugins/Glowfront/Glowfront.uplugin</code>.</li>
+<li>Regenerate project files and build your project’s Development Editor target for Win64. If your project only has Blueprints, add a C++ class to create a native target before installing the source.</li>
+<li>Enable Glowfront under <strong>Edit → Plugins</strong> and restart. Keep the built-in Python Editor Script Plugin enabled for the Tools menu. Runtime effects use C++.</li>
+<li>Enable <strong>Show Plugin Content</strong> in Content Browser settings. Look under <strong>Plugins → Glowfront Content</strong>. Use DirectX 12, SM6 and deferred rendering for the maps.</li></ol></section>
+<section id="start"><h2>Quick start</h2><ol class="list"><li>Open <code>/Glowfront/Example/L_Glowfront</code> and press Play. The room appears at runtime. Press Enter to dissolve the blocks. Press it halfway through to bring them back.</li>
+<li>Left-click for eight separate hits. Right-click to concentrate twelve hits in one place. Press Space to send a scan toward the moving panel.</li>
+<li>In your own level, assign <code>M_GF_DissolveExample</code> to a static mesh. Add a Glowfront component to its actor. In the Level Blueprint, connect an input event to <strong>Dissolve</strong> with that actor as Target, Height mode and 1.2 seconds.</li>
+<li>Bind <strong>On Dissolve Finished</strong> on the component before firing the input. When Gone is true, call Dissolve with Reappear enabled. The mesh should return. Collision stays as it was.</li></ol></section>
+<section id="vault"><h2>Vault Breach</h2><p>Open <code>/Glowfront/Demo/Maps/L_GlowfrontDemo</code> and press Play. Retrieve three flight records and disable three sentries to open the pressure seal.</p>
+<ol class="list"><li>Move with WASD, aim with the mouse and jump with Space. Press E near the entrance to compare Noise, Height, Direction and Point.</li>
+<li>Press Q. Each recorder lights up when the scan reaches it. Approach a lit recorder and press E.</li>
+<li>Left-click a sentry five times. Watch the separate impacts, the concentrated hit and the cut across the body and weapon. Repeat for the other two.</li>
+<li>Cross the open seal. Press R to restart.</li></ol>
+<p class="note">For a guided run, launch the demo in game mode with <code>-DemoAutoplay</code>. It exits after the route and writes stills and a report to the project’s Saved folder. Add <code>-GlowfrontCleanView</code> for HUD-free stills.</p>
+<figure><img width="1440" height="810" src="media/vault.jpg" alt="The Courier facing sentries in the reactor vault"><figcaption>The four locks beside the start let you compare dissolve patterns.</figcaption></figure>
+</section>
+<section id="materials"><h2>Your materials</h2><p>Select a project material or saved instance in the Content Browser. Choose <strong>Tools → Glowfront → Add Dissolve to Selected</strong>. Assign the resulting <code>_GF</code> copies to every slot that should dissolve, including equipment.</p>
+<p>The converter copies the parent chain, preserves instance overrides and reuses matching copies in the source folder. When a source changes, it asks before making another copy. Check the summary for skipped and failed selections. The originals remain available.</p>
+<p>Use Opaque or Masked surface materials with conventional outputs. Copies are Masked even at zero dissolve and keep the source’s sidedness. A hole in a single-sided mesh can reveal missing inside faces. The example is two-sided.</p>
+<p>Native Substrate Front Material graphs, Material Attributes, translucent materials and incompatible blend overrides need manual work. For a masked graph, multiply the existing opacity mask by <strong>Mask</strong> from <code>MF_GF_Dissolve</code>, add <strong>Glow</strong> to emissive and multiply base color by <strong>Char</strong>. Adapt these operations to your shading model. Keep the plugin enabled while materials reference the function.</p>
+<p><strong>Build Materials</strong> checks the four supplied graphs and creates missing ones. Restore a damaged function and its dependents together from source control. Rebuilding a missing function can change its output IDs.</p>
+<figure><img width="1440" height="810" src="media/cut.jpg" alt="Orange dissolve edge crossing the drone and its weapon"><figcaption>Point mode starts at the impact. Both actors share the same field.</figcaption></figure>
+</section>
+
+<section id="nodes"><h2>Blueprint nodes</h2>
+<div class="table"><table><thead><tr><th scope="col">Actor or component</th><th scope="col">What to connect</th></tr></thead><tbody><tr><td>Get or Add Glowfront</td><td>Pass an actor to find or register its component. Add it in advance to edit defaults and bind events.</td></tr><tr><td>Dissolve</td><td>The actor node returns the component. The component also has a Dissolve node. Seconds covers the full range. Noise opens holes throughout. Height travels upward. Direction uses a world vector. Point uses a world location. Reappear runs backward from the current amount. Reversing halfway keeps the field.</td></tr><tr><td>Set Dissolve Amount</td><td>Drive Amount from 0 (whole) to 1 (gone), plus mode and world point or direction. For Sequencer, key a float on a Blueprint, pass it here and restore it on stop. Manual amounts bypass the timed finish event. If Shield Idle is above zero, call Refresh after returning to 0 to restore the overlay rim.</td></tr><tr><td>Get Dissolve Amount</td><td>Read the current fraction on the component.</td></tr><tr><td>On Dissolve Finished</td><td>Gone is true after disappearing and false after reappearing. Destroy attached actors separately. Fully dissolved equipment stays hidden when its owner is destroyed. Show it explicitly before reuse.</td></tr><tr><td>Prewarm Shield</td><td>Pass the actor at spawn to request its overlay pipelines. Add the component in advance or call this node, otherwise the first hit can be late.</td></tr><tr><td>Hit Shield at Location</td><td>Pass the actor, world impact and positive Strength (default 1). Returns the component on acceptance or null on rejection. Component <strong>Hit Shield</strong> returns a boolean. Impacts follow the actor without bone tracking.</td></tr><tr><td>Clear Shield</td><td>Ends hits and removes overlays owned by Glowfront. A dedicated shield material keeps its idle setting.</td></tr><tr><td>Refresh</td><td>Rebind after changing styles, a shield setup, or slots and attachments mid-transition. A new dissolve from rest at 0 or 1 gathers equipment automatically. Refresh recalculates bounds.</td></tr></tbody></table></div>
+<h3>Scan events</h3>
+<div class="table"><table><thead><tr><th scope="col">Node</th><th scope="col">How it works</th></tr></thead><tbody><tr><td>Scan Pulse</td><td>Set world Origin, Style, Target Class, Radius (3000 cm) and Seconds (2). A blank class requests visuals only. The return value identifies the pulse. Invalid input, a fifth live pulse or no view for a visual-only request returns −1.</td></tr><tr><td>Start Pulse</td><td>Equivalent call on the Glowfront Scan Subsystem. Four concurrent pulses share the latest style. Target Class collects existing actors once, then tracks their current pivots.</td></tr><tr><td>On Actor Reached</td><td>Bind on the world’s Glowfront Scan Subsystem before firing. Actor, Pulse ID and Distance identify each crossing. A target can trigger behind a wall. A target class also permits events without a view.</td></tr><tr><td>Scan Arrival Time</td><td>Use Distance in cm and the same Radius and Seconds. Predicts arrival for a stationary pivot, or −1 if unreachable. The front slows as it expands.</td></tr><tr><td>Stop All Pulses</td><td>Cancels the world’s pulses. Stopping or reusing a finished slot cancels undelivered callbacks for that slot.</td></tr></tbody></table></div>
+<figure><img width="1440" height="810" src="media/scan.jpg" alt="Blue wave spreading across the floor"><figcaption>The visible wave follows scene depth. Events use actor pivots, so large objects can respond after the wave touches their near edge.</figcaption></figure>
+</section>
+<section id="settings"><h2>Settings</h2>
+<p>Set <strong>Dissolve Style</strong> and <strong>Shield Style</strong> on the component. For a scan, pass the style directly into the pulse node. Each Glowfront Style has a linear RGB <strong>Color</strong>, an <strong>Intensity</strong> multiplier, a glowing band <strong>Width</strong> in centimetres and a <strong>Cell</strong> size in centimetres. Cell controls the scale of noise, shield plates or the scan grid.</p>
+<div class="table wide"><table><thead><tr><th scope="col">Style</th><th scope="col">RGB</th><th scope="col">Intensity</th><th scope="col">Width</th><th scope="col">Cell</th></tr></thead><tbody><tr><td>Dissolve</td><td>1, 0.24, 0.035</td><td>4.2</td><td>2.6</td><td>30</td></tr><tr><td>Shield</td><td>0.08, 0.5, 1</td><td>2.4</td><td>7.5</td><td>22</td></tr><tr><td>Scan</td><td>0.1, 0.66, 1</td><td>1.9</td><td>20</td><td>100</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Component setting</th><th scope="col">Default and effect</th></tr></thead><tbody><tr><td>Dissolve Roughness</td><td>0.33. Set to 0 for a clean cut or 1 for a ragged front. Applies to Height, Direction and Point.</td></tr><tr><td>Include Attached Actors</td><td>On. Mesh gathering includes attached actors recursively. Disable to limit the effect to the owner.</td></tr><tr><td>Hide When Gone</td><td>On. Hides meshes with all slots participating at full dissolve.</td></tr><tr><td>Shield Idle</td><td>0. Raise for a persistent rim. A separate ordinary mesh using M_GF_Shield takes priority over overlays.</td></tr><tr><td>Hit Radius</td><td>95 cm. Maximum ring travel.</td></tr><tr><td>Hit Seconds</td><td>0.45 s. Longer lifetimes keep more rings alive during rapid fire.</td></tr></tbody></table></div>
+<p>Each component holds eight hits. Hits within 12 cm and 0.05 seconds combine. Once full, the ring with the least remaining energy gives up its slot. Dissolving suppresses hits.</p></section>
+
+<section id="rendering"><h2>Rendering and limits</h2>
+<h3>First start of a packaged game</h3><p>Unreal prepares graphics pipelines on first launch and after driver changes. Meshes and effects can appear late. Build the scene behind a loading screen. In the demo, <code>FGlowfrontLoading</code> waits at least one second and 30 consecutive frames with both <code>PipelineStateCache::NumActivePrecacheRequests()</code> and <code>FShaderPipelineCache::NumPrecompilesRemaining()</code> at zero. After 60 seconds it continues and reports <code>DEMO_WARMUP_TIMEOUT</code>. Check <code>Saved/GlowfrontLoading.txt</code> for the wait.</p>
+<h3>Renderer and mesh choice</h3><p>Scan uses scene color, depth and world normals from deferred rendering. We ran Vault Breach with project Substrate on and off. All three effects were visible in both runs, with small differences in brightness. The converter still requires a conventional material graph. Active Nanite meshes skip ordinary shield overlays. Put a separate non-Nanite bubble around the actor. An existing global overlay blocks the shield and section overlays take priority in their slots.</p>
+<p>Skinned motion uses rendered positions. A GPU skin cache can change access to pre-skinned vertices. Try a clean directional cut if the noise moves. Refresh after moving an attachment while holding a manual amount. Glowfront copies existing dynamic material overrides, so later changes to the original instance do not propagate.</p>
+<h3>Networking</h3><p>Effects do not replicate. Trigger visuals on each client. A dedicated server can run scan events and dissolve timing, including the finish event. Hit Shield at Location returns null there. Keep damage independent of visual acceptance.</p></section>
+<section id="performance"><h2>Performance</h2><p>On an Intel Core Ultra 9 275HX with a GeForce RTX 5070 Ti Laptop GPU, the uncapped UE 5.8.4 development walkthrough averaged <strong>11.104 ms per frame</strong> over 5,696 frames at 1920 × 1080, DirectX 12, SM6. This earlier demo measurement includes 15 captures and excludes loading. The release adds more capture points.</p>
+<p>On the same laptop, the packaged demo waited <strong>37.483 seconds</strong> for pipelines with an empty project cache and the existing driver cache. Launch times vary with the machine and cache state.</p>
+<p>In separate GPU captures of the example map’s test mode (<code>-GlowfrontVerify</code>) on the same machine, the scan material took <strong>0.109 ms</strong> on one frame. With eight panel hits and a character hit, the translucency pass took 0.053 ms and the base pass took 0.168 ms. Both pass totals include the rest of the room.</p>
+<p class="note"><strong>Profile your scene.</strong> Screen coverage, masked surfaces, shadows and persistent bubbles affect cost. Idle components can stop ticking while their materials still render.</p></section>
+<section id="editor"><h2>Editor helpers</h2><p>Glowfront Graph exposes six editor-only Blueprint calls for material tooling. <strong>Check Surface</strong> reports incompatible parent or blend setups. <strong>Source Revision</strong> returns a state hash. <strong>Is Masked</strong> tests the effective blend. <strong>Preserve Input</strong> transfers the original Mask, Glow or base color connection to input zero of a destination expression.</p>
+<p><strong>Check Function</strong> validates the three outputs. <strong>Check Material</strong> checks shield or scan wiring with an empty dissolve input, or the supplied dissolve function and compiled material when rendering is available. The check nodes return an empty string on success.</p></section>
+<section id="troubleshooting"><h2>Troubleshooting</h2>
+<div class="table"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Check</th></tr></thead><tbody><tr><td>Tools menu missing</td><td>Enable the Python Editor Script Plugin, restart and search the Output Log for Glowfront. Use a full editor session.</td></tr><tr><td>Some parts remain</td><td>Assign converted copies to all intended slots. Check Include Attached Actors. Refresh after an equipment change during playback.</td></tr><tr><td>First impact delayed</td><td>Prewarm early. Check for active Nanite, an occupied overlay or a current dissolve. Try a separate bubble.</td></tr><tr><td>No scan event</td><td>Bind first and supply Target Class. Spawn targets before firing. Check the pivot distance and pulse ID.</td></tr><tr><td>Materials fail to load</td><td>Keep the shader folder and plugin name intact. Restore the original material function and dependent assets together.</td></tr><tr><td>Late meshes or shadow warnings</td><td>Check the warm-up log. For Virtual Shadow Map queue warnings, profile dense non-Nanite casters and reduce unnecessary dynamic shadows.</td></tr></tbody></table></div>
+</section><section id="changes"><h2>Changelog</h2><p><strong>1.0.0</strong> · First release for UE 5.8 Win64. Includes dissolve conversion, multi-hit shields, scan events, the example room and Vault Breach.</p></section>
+<section id="support"><h2>Support</h2><div class="support"><p>Message <a href="https://www.linkedin.com/in/timmysib/">Timur Sibatov on LinkedIn</a> for help or to report a bug.</p><p>Include your engine build, rendering settings, mesh type, steps to reproduce and relevant log lines. Remove personal paths, project secrets and unrelated details.</p></div></section>
+<footer>© 2026 Timur Sibatov · Glowfront 1.0.0</footer></main></div></body></html>
